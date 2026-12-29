@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1723"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="application-version" content="0.11.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>A Christmas Tree for You</title><link rel="icon" href="data:,">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=auto"><meta name="theme-color" content="#0b1723"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="application-version" content="0.11.0"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>A Christmas Tree for You</title><link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0a1622;color:#f0e6d3}
 body{font-family:'Songti SC','STSong','Noto Serif CJK SC','PingFang SC',serif}button{font:inherit;cursor:pointer}
@@ -391,10 +391,62 @@ body{font-family:'Songti SC','STSong','Noto Serif CJK SC','PingFang SC',serif}bu
  #gs-studio .gs-dialog-foot .gs-inline .gs-btn{flex:1 1 0}
  .letter-grid{gap:4px}
 }
+</style><style>
+/* Keep the content inside the visible Safari viewport. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:670px),(max-height:500px) and (max-width:1000px){
+  button,summary{touch-action:manipulation}
+  #memory,#m-zoom{max-height:92dvh}
+  #memory .m-scroll{overflow-x:hidden;-webkit-overflow-scrolling:touch}
+  .m-layout{grid-template-columns:minmax(0,1fr)}
+  #memory #m-close,#m-zoom button{flex:0 0 40px}
+  #memory #m-photo{max-width:100%;min-width:0}
+  #memory #m-play{line-height:1.24}
+  #memory .m-nav{gap:5px;padding:8px 12px}
+  #memory .m-base{padding:8px 14px}
+  #m-number{font-size:11px;white-space:nowrap}
+  #m-message{font-size:17px;line-height:1.55}
+  #m-zoom img{max-width:90vw;max-height:82dvh}
+}
+@media(max-height:500px) and (orientation:landscape){
+  #memory .m-nav,#memory .m-base{padding:4px 14px}
+  #memory .m-layout{padding:16px 22px}
+  #memory.with-photo .m-layout{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+  #memory #m-photo{top:8px;position:sticky}
+  #m-image{max-height:38dvh}
+}
+@media(max-width:670px),(max-height:500px) and (max-width:1000px){
+ #night{height:100dvh}
+ .letter{left:16px;right:16px;top:11px;max-width:none;overflow-wrap:anywhere}
+ #to{font-size:15px;color:#f5d69d;line-height:1.25;margin-bottom:4px}
+ #from{font-size:12px;text-align:right;margin-top:4px}
+ #wish{max-height:clamp(84px,16dvh,146px);line-height:1.45;font-size:15px;letter-spacing:.01em;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin}
+ #reader-controls{left:8px;right:8px;bottom:7px;text-align:center;display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center}
+ #reader-controls button{margin:0;flex:1;padding:5px 2px;min-height:40px;font:12px/1.1 system-ui,sans-serif;white-space:nowrap;background:#091929da}
+ #reader-controls [data-phone]{font-size:0}
+ #reader-controls [data-phone]::after{content:attr(data-phone);font-size:12px}
+ #reader-controls #spread[aria-pressed=true]::after{content:'Tree'}
+ #reader-controls #audio[aria-pressed=true]::after{content:'Mute'}
+ #direction{width:100%;font:11px/1.4 system-ui,sans-serif;letter-spacing:0;margin:0}
+}
+@media(max-height:500px) and (max-width:1000px) and (orientation:landscape){
+ .letter{width:30%;left:12px}
+ #wish{max-height:38dvh;font-size:13px}
+ #reader-controls{left:50%;transform:translateX(-50%);width:min(70vw,440px);right:auto;bottom:4px;gap:2px}
+ #reader-controls button{min-height:35px}
+}
+@media(max-width:670px) and (orientation:portrait){
+  #wish{font-size:clamp(14px,3.7vw,16px);line-height:1.36;max-height:calc(clamp(84px,16dvh,146px) + 20px)}
+  #to,#from{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  #from{margin:3px 0 0}
+}
+@media(max-height:500px) and (max-width:1000px) and (orientation:landscape){
+ #wish{max-height:calc(100dvh - 230px);min-height:54px}
+}
 </style></head><body><main id="night" aria-label="An interactive tree of light from a friend"><canvas id="land"></canvas><canvas id="photons"></canvas><canvas id="air"></canvas></main>
 <section class="letter" aria-label="A blessing from a friend"><h1 id="to"></h1><p id="wish"></p><p id="from"></p></section>
 <dialog id="shared-photo" aria-label="Photo sent with the letter"><img id="shared-picture" alt="Photo sent along with the letter"><button type="button" id="close-photo">Hide photo</button></dialog>
-<div id="reader-controls" hidden><button type="button" id="view-photo" hidden>View photo</button><button type="button" id="replay">Watch it light up again</button><button type="button" id="audio" aria-pressed="false">Play music</button><button type="button" id="spread" aria-pressed="false">Open the galaxy</button><p id="direction"></p></div><noscript>Open this in a browser with JavaScript on to enjoy the tree of light.</noscript>
+<div id="reader-controls" hidden><button type="button" data-phone="Photo" id="view-photo" hidden>View photo</button><button type="button" data-phone="Replay" id="replay">Watch it light up again</button><button type="button" data-phone="Music" id="audio" aria-pressed="false">Play music</button><button type="button" data-phone="Galaxy" id="spread" aria-pressed="false">Open the galaxy</button><p id="direction"></p></div><noscript>Open this in a browser with JavaScript on to enjoy the tree of light.</noscript>
 <script type="application/json" id="tree-data">null</script><script>
 (()=>{try{const x=new URLSearchParams(location.hash.slice(1)).get('g');if(!x||x.length>12000)return;const bytes=Uint8Array.from(atob(x.replace(/-/g,'+').replace(/_/g,'/')),v=>v.charCodeAt(0));const gift=JSON.parse(new TextDecoder().decode(bytes));if(gift.v===6&&Array.isArray(gift.d)&&Array.isArray(gift.o)&&Array.isArray(gift.gifts)&&gift.gifts.length===4)document.getElementById('tree-data').textContent=JSON.stringify(gift)}catch{}})();
 </script>
@@ -507,8 +559,15 @@ const Night = (() => {
     ctx.restore();
   }
   function layout(w, h) {
-    const tall = Math.min(h * 0.724, w * 1.19);
-    const base = h * 0.821;
+    // Keep the star below the heading and leave a clear foreground for the gifts.
+    const portrait = w <= 670 && (w <= h || h > 500);
+    const short = !portrait && h <= 500 && w <= 1000;
+    const reader = !!document.getElementById('night');
+    const margin = reader ? 161 : 187;
+    const base = portrait ? h - margin : short ? h - (reader ? 71 : 55) : h * .821;
+    const header = reader ? Math.min(146,Math.max(84,h*.16))+85 : 158;
+    const tall = portrait ? Math.min(Math.max(125,base-header),w*1.19) :
+                 short ? base - 33 : Math.min(h * 0.724, w * 1.19);
     const halfSpan = Math.min(w * 0.34, tall * 0.81);
     return { w, h, cx: w * 0.505, top: base - tall, base, tall, halfSpan };
   }
@@ -5858,6 +5917,17 @@ window.GiftSite={config:{gifts},openGiftCard(i){Letters.open(gifts[i],i)}};
   ];
 
   function layout(){
+    const portrait = W<=670 && (W<=H || H>500);
+    const short = !portrait && H<=500 && W<=1000;
+    if (portrait || short) {
+      const reader=!!document.getElementById('night');
+      const size=short?Math.min(51,H*.115):Math.min(65,W*.146,H*.088);
+      const front=H-(short?(reader?71:57):(reader?88:114))-size*.73;
+      const back=front-(short?size*.88:size*1.16);
+      const places=short ? [[.145,back],[.855,back],[.305,front],[.695,front]] :
+                     [[.12,back],[.88,back],[.28,front],[.72,front]];
+      return places.map(([x,y],i)=>({x:x*W,y,size:size*(i<2?.9:1)}));
+    }
     const mobile=W<640;
     const size=Math.max(29,Math.min(112,W*(mobile?.145:.08),H*(mobile?.095:.13)));
     const coords=mobile?[[.13,.67],[.87,.67],[.35,.79],[.65,.79]]:[[.15,.73],[.85,.73],[.35,.84],[.65,.84]];
@@ -5953,6 +6023,14 @@ window.GiftSite={config:{gifts},openGiftCard(i){Letters.open(gifts[i],i)}};
       const [r, gg, b] = g.tint;
       const s = g.size / 60;
 
+      if((W<=670||H<=500)&&g.state==='idle'){
+        const shade=ctx.createRadialGradient(g.cx,g.cy,0,g.cx,g.cy,g.size*.96);
+        shade.addColorStop(0,'rgba(3,12,24,.88)');
+        shade.addColorStop(.55,'rgba(3,12,24,.70)');
+        shade.addColorStop(1,'rgba(3,12,24,0)');
+        ctx.fillStyle=shade;
+        ctx.fillRect(g.cx-g.size,g.cy-g.size,g.size*2,g.size*2);
+      }
       // 地面投影，让礼盒落在雪上
       const shadow = ctx.createRadialGradient(
         g.cx,
@@ -6007,12 +6085,16 @@ window.GiftSite={config:{gifts},openGiftCard(i){Letters.open(gifts[i],i)}};
       ctx.globalAlpha = 1;
 
       if (g.state === 'idle') {
-        ctx.globalAlpha = (g.hover ? 0.98 : 0.55) * dim;
+        ctx.globalAlpha = (g.hover ? 0.98 : W<=670||H<=500 ? .9 : .55) * dim;
         ctx.fillStyle = 'rgba(255,226,190,1)';
         ctx.shadowColor = 'rgba(3, 7, 13, 0.85)';
         ctx.shadowBlur = 6;
         ctx.font = '300 ' + (W < 640 ? 10 : 11) + 'px "Noto Sans SC", sans-serif';
         ctx.textAlign = 'center';
+        if(W<=670||H<=500){
+          ctx.font='12px system-ui, sans-serif';ctx.lineWidth=3;ctx.strokeStyle='#051120ef';
+          ctx.strokeText(`Gift ${g.i + 1}`,g.cx,g.cy+g.size*.72+bob);
+        }
         ctx.fillText(`Gift ${g.i + 1}`, g.cx, g.cy + g.size * 0.72 + bob);
         ctx.shadowBlur = 0;
         ctx.globalAlpha = 1;
@@ -6118,11 +6200,11 @@ window.GiftSite={config:{gifts},openGiftCard(i){Letters.open(gifts[i],i)}};
 
     document.addEventListener('gs:gifts-updated', () => build());
 
-    window.addEventListener('resize', () => {
-      if (!canvas) return;
-      measure();
-      build();
-    });
+    new ResizeObserver(()=>{
+      if(!canvas)return;
+      const rect=canvas.parentElement.getBoundingClientRect();
+      if(W!==rect.width||H!==rect.height){measure();build()}
+    }).observe(canvas.parentElement);
   }
 
   function boot() {
@@ -6154,4 +6236,11 @@ window.GiftSite={config:{gifts},openGiftCard(i){Letters.open(gifts[i],i)}};
   else setTimeout(boot, 0);
 })();
 
-  </script></body></html>
+  </script><script>
+  // Expose just one full name to VoiceOver when compact button text is shown.
+  for(const button of document.querySelectorAll('button[data-phone]')){
+    const syncName=()=>button.setAttribute('aria-label',button.textContent.replace('↗','').trim());
+    syncName();
+    new MutationObserver(syncName).observe(button,{childList:true,characterData:true,subtree:true});
+  }
+</script></body></html>
