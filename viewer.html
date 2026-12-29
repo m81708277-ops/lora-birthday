@@ -292,11 +292,110 @@ body{font-family:'Songti SC','STSong','Noto Serif CJK SC','PingFang SC',serif}bu
   .galaxy-shade { transition: none; }
 }
 
-</style><style>#gs-gift-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}.gs-gift-hit{position:fixed;transform:translate(-50%,-50%);background:transparent;border:0;border-radius:12px;z-index:5;cursor:pointer}.gs-gift-hit:focus-visible{outline:1px solid #f9e4a5;box-shadow:0 0 24px #ffdca145}.gs-gift[role=button]{cursor:pointer}#gs-dock{bottom:auto;top:clamp(86px,13vh,136px);right:12px}#gs-dock button{padding:6px 10px}@media(max-width:670px){#gs-dock{top:auto;bottom:6px}.bottom{bottom:48px}#hand-monitor[data-state="off"]{bottom:95px;transform:scale(.72);transform-origin:bottom left}}</style><style>#gift-reader{max-width:min(90vw,480px);max-height:84dvh;overflow:auto;padding:24px;border:1px solid #dcbf825e;border-radius:17px;background:#121e30;color:#f6e6c9;text-align:center;font:15px/1.6 system-ui}#gift-reader::backdrop{background:#020811ab;backdrop-filter:blur(6px)}#gift-reader h2{font:26px Georgia}#gift-reader img{max-width:100%;max-height:42vh;object-fit:contain;border-radius:8px}#gift-reader p{white-space:pre-wrap;overflow-wrap:anywhere}#gift-reader button{color:#ffe6be;background:transparent;border:1px solid #e3c28c55;border-radius:14px;padding:8px 20px;font:inherit}.gs-gift-hit[hidden]{display:none!important}</style></head><body><main id="night" aria-label="An interactive tree of light from a friend"><canvas id="land"></canvas><canvas id="photons"></canvas><canvas id="air"></canvas></main>
+</style><style>#gs-gift-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}.gs-gift-hit{position:fixed;transform:translate(-50%,-50%);background:transparent;border:0;border-radius:12px;z-index:5;cursor:pointer}.gs-gift-hit:focus-visible{outline:1px solid #f9e4a5;box-shadow:0 0 24px #ffdca145}.gs-gift[role=button]{cursor:pointer}#gs-dock{bottom:auto;top:clamp(86px,13vh,136px);right:12px}#gs-dock button{padding:6px 10px}@media(max-width:670px){#gs-dock{top:auto;bottom:6px}.bottom{bottom:48px}#hand-monitor[data-state="off"]{bottom:95px;transform:scale(.72);transform-origin:bottom left}}</style><style>#gift-reader{max-width:min(90vw,480px);max-height:84dvh;overflow:auto;padding:24px;border:1px solid #dcbf825e;border-radius:17px;background:#121e30;color:#f6e6c9;text-align:center;font:15px/1.6 system-ui}#gift-reader::backdrop{background:#020811ab;backdrop-filter:blur(6px)}#gift-reader h2{font:26px Georgia}#gift-reader img{max-width:100%;max-height:42vh;object-fit:contain;border-radius:8px}#gift-reader p{white-space:pre-wrap;overflow-wrap:anywhere}#gift-reader button{color:#ffe6be;background:transparent;border:1px solid #e3c28c55;border-radius:14px;padding:8px 20px;font:inherit}.gs-gift-hit[hidden]{display:none!important}</style><style>#memory,#m-zoom{box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:0;max-width:94vw;max-height:90vh;max-height:90dvh;color:#f6f2e9;border:1px solid #e9d4b54a;border-radius:21px;background:radial-gradient(ellipse at 10% -20%,color-mix(in srgb,var(--tint,#ffdbac) 15%,transparent),transparent 60%),linear-gradient(135deg,#142336,#071220);overflow:hidden;box-shadow:0 24px 90px #010812cf;font:16px/1.6 system-ui,sans-serif}
+#memory{width:min(92vw,556px)}
+#memory[open]{display:flex;flex-direction:column}
+#memory.with-photo{width:min(94vw,890px)}
+#memory::backdrop,#m-zoom::backdrop{background:#010714af;backdrop-filter:blur(9px)}
+#memory button,#m-zoom button,.letter-tab{color:inherit;font:inherit;line-height:1.35;cursor:pointer;min-height:40px;border:none;background:none}
+#memory [hidden],#gs-studio [hidden]{display:none!important}
+.m-nav,.m-base{display:flex;align-items:center;gap:12px;flex-shrink:0;padding:14px clamp(18px,3vw,32px);border-bottom:1px solid #c5dafa21}
+#m-number{font:500 12px/1.45 system-ui;letter-spacing:.15em;text-transform:uppercase;color:var(--tint)}
+#memory #m-play{margin-left:auto;font-size:14px;color:#e7e7eb}
+#memory #m-close,#m-zoom button{width:40px;font-size:25px;color:#eadfcf;border:1px solid #ffffff30;border-radius:50%}
+.m-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#8c897c77 transparent}
+.m-layout{padding:clamp(22px,3vw,40px);display:grid;gap:30px;align-items:start}
+.with-photo .m-layout{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
+.m-letter{min-width:0;overflow-wrap:anywhere}
+#memory-title{font:normal clamp(27px,2.4vw,36px)/1.16 Georgia,serif;text-wrap:balance;color:var(--tint);letter-spacing:.012em;margin:0 0 21px}
+#m-message{white-space:pre-wrap;font:normal clamp(17px,1.35vw,20px)/1.58 Georgia,serif;letter-spacing:.005em;text-wrap:pretty}
+#m-sign{font:italic 21px/1.4 Georgia,serif;text-align:right;margin:20px 0 0;color:var(--tint)}
+#memory #m-photo{position:sticky;top:24px;display:block;padding:9px 9px 11px;border:1px solid #fff3;border-radius:6px;background:#fcf6e9;color:#223249;transform:rotate(-2deg);box-shadow:0 15px 44px #01060d75;cursor:zoom-in}
+#m-image{width:100%;max-height:51vh;object-fit:contain;display:block;border-radius:2px;background:#eae6de}
+#m-photo span{display:block;margin-top:10px;font:italic 15px Georgia,serif}
+.m-base{border:0;border-top:1px solid #c5dafa21;justify-content:flex-end}
+#memory #m-edit{margin-right:auto;color:#cdd9e4;font-size:14px}
+#memory #m-done{background:var(--tint);color:#0d1725;border-radius:22px;padding:9px 24px;font-size:15px;font-weight:600}
+#m-zoom{background:#030712;width:auto;max-height:96dvh;cursor:zoom-out;border:0}
+#m-zoom img{display:block;max-width:94vw;max-height:94vh;max-height:94dvh;object-fit:contain}
+#m-zoom button{position:absolute;right:10px;top:10px;background:#071323d9}
+@media(prefers-reduced-motion:no-preference){
+ #memory[open]{animation:letter-in .4s ease-out both}
+ #memory[open] #m-photo{animation:photo-in .65s cubic-bezier(.17,.84,.32,1) both}
+ #memory[open] .m-letter{animation:letter-in .55s .13s ease-out both}
+ @keyframes letter-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+ @keyframes photo-in{from{opacity:0;transform:translateY(22px) rotate(-7deg) scale(.92)}to{opacity:1;transform:rotate(-2deg)}}
+}
+@media(max-width:690px){
+ .with-photo .m-layout{grid-template-columns:100%;gap:25px}
+ #memory #m-photo{width:min(100%,280px);justify-self:center;position:relative;top:0}
+ #m-image{max-height:34dvh}
+ .m-nav,.m-base{padding:9px 14px;gap:6px}
+ #memory #m-play{font-size:13px}
+ #m-number{letter-spacing:.08em}
+ .m-layout{padding:24px 20px}
+}
+#gs-studio[open],#gs-gifts[open]{max-height:92dvh;width:min(940px,95vw);font:16px/1.45 system-ui,sans-serif}
+#gs-studio .gs-body,#gs-gifts .gs-body{min-height:0;flex:1 1 auto;overscroll-behavior:contain;touch-action:pan-y}
+#gs-studio .gs-head h2,#gs-gifts .gs-head h2{font:normal 28px/1.3 Georgia,serif;letter-spacing:.01em;color:#f4dfbc}
+#gs-studio .gs-head p,#gs-studio .gs-field>span,#gs-studio .gs-btn,#gs-studio .gs-switch,#gs-studio .gs-head summary{font-size:14px;letter-spacing:.012em}
+#gs-studio .gs-field>span{color:#c8d5df}
+#gs-studio .gs-field input[type=text],#gs-studio .gs-field textarea,#gs-studio select{font:16px/1.55 system-ui;color:#f3efe8}
+#gs-studio .gs-gift-edit{background:none;border:0;padding:0;margin:0}
+#gs-studio .gs-section{margin:0;padding:0 0 18px;border:0}
+#gs-studio details{border-top:1px solid #ecdbbb26;padding:14px 0}
+#gs-studio summary{cursor:pointer;font-size:16px;color:#e7c99c}
+#gs-studio details[open] summary{margin-bottom:16px}
+#gs-studio select{appearance:none;width:100%;border:1px solid var(--gs-line);border-radius:10px;padding:10px 36px 10px 12px;background:#0b1522}
+.track-select{position:relative;min-width:0;flex:1}
+.track-select:after{content:"";position:absolute;right:16px;top:45%;width:7px;height:7px;border:solid #c5d4de;border-width:0 1px 1px 0;transform:rotate(45deg);pointer-events:none}
+.letter-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 18px}
+.letter-tab{font-size:15px;text-align:left;padding:11px 12px;color:#becad8;background:#d1e3ff07;border:1px solid transparent;border-radius:9px;overflow-wrap:anywhere}
+.letter-tab[aria-pressed=true]{background:#ffffff0a;color:var(--tint);border-color:var(--tint)}
+.letter-tab span{color:var(--tint);margin-right:7px}
+.letter-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px}
+.letter-grid>div{min-width:0}
+.letter-grid .gs-row{grid-template-columns:78px minmax(0,1fr)}
+.letter-grid textarea{min-height:200px}
+#gs-studio .count{float:right;font:13px system-ui;color:#b1bfd0}
+#gs-studio .photo-pick{display:grid;place-items:center;min-height:136px;width:100%;padding:10px;border:1px dashed #d4c5ab65;border-radius:12px;color:#edd9b9;background:#b0d6f708;cursor:pointer;font:15px system-ui}
+.photo-pick img{max-width:100%;height:150px;object-fit:contain;margin-bottom:6px}
+#gs-studio .gs-inline{gap:8px}
+#gs-studio .gs-btn{padding:9px 14px;min-height:40px}
+#gs-studio .gs-dialog-foot{padding:13px 24px;flex-shrink:0}
+#gs-studio .track-line{display:flex;gap:8px;margin:6px 0 10px;align-items:center}
+#gs-studio .mini{font:14px/1.45 system-ui;color:#cfdae5;border:0;background:none;padding:6px 0;cursor:pointer}
+#gs-studio .mini:hover{text-decoration:underline}
+#gs-studio .audio-name{font:13px/1.5 system-ui;color:#c5d6dc;overflow-wrap:anywhere}
+#gs-studio .gs-field{margin:0 0 12px}
+#gs-studio .preview-btn{width:100%;margin-top:14px;color:var(--tint);border-color:var(--tint)}
+#gs-studio .gs-body{padding-top:15px}
+#gs-studio .studio-feedback{color:#efd599;font-size:14px;margin:0}
+#gs-gift-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#gs-gift-grid .gs-gift{min-width:0;overflow-wrap:anywhere;padding:22px;gap:10px}
+#gs-gift-grid .gs-gift h3{font:normal 24px/1.2 Georgia,serif;color:var(--tint);margin:0}
+#gs-gift-grid .gs-gift p{font:16px/1.6 Georgia,serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#gs-gift-grid .gs-gift-img{width:100%;height:136px;object-fit:contain;background:#0002}
+#gs-gift-grid .gs-gift small{color:#bac8d9;font-size:13px}
+@media(max-width:660px){
+ .letter-tabs{grid-template-columns:1fr 1fr;gap:6px}
+ .letter-tab{font-size:14px;padding:8px}
+ .letter-grid,#gs-gift-grid{grid-template-columns:100%}
+ #gs-studio .gs-body,#gs-gifts .gs-body{padding:14px}
+ #gs-studio .gs-head{padding:14px}
+ #gs-studio .gs-head h2{font-size:23px}
+ #gs-studio .gs-head p{font-size:13px;line-height:1.4}
+ #gs-studio .gs-dialog-foot{padding:10px 14px}
+ #gs-studio .gs-dialog-foot .gs-btn{font-size:13px;padding:8px 12px}
+ #gs-studio .gs-dialog-foot .gs-inline{width:100%;justify-content:space-between}
+ #gs-studio .gs-dialog-foot .gs-inline .gs-btn{flex:1 1 0}
+ .letter-grid{gap:4px}
+}
+</style></head><body><main id="night" aria-label="An interactive tree of light from a friend"><canvas id="land"></canvas><canvas id="photons"></canvas><canvas id="air"></canvas></main>
 <section class="letter" aria-label="A blessing from a friend"><h1 id="to"></h1><p id="wish"></p><p id="from"></p></section>
 <dialog id="shared-photo" aria-label="Photo sent with the letter"><img id="shared-picture" alt="Photo sent along with the letter"><button type="button" id="close-photo">Hide photo</button></dialog>
 <div id="reader-controls" hidden><button type="button" id="view-photo" hidden>View photo</button><button type="button" id="replay">Watch it light up again</button><button type="button" id="audio" aria-pressed="false">Play music</button><button type="button" id="spread" aria-pressed="false">Open the galaxy</button><p id="direction"></p></div><noscript>Open this in a browser with JavaScript on to enjoy the tree of light.</noscript>
-<script type="application/json" id="tree-data">{"v": 6, "g": "constellation", "p": "", "t": "rose", "a": 0.36, "n": ["Lora", "Happy 18th birthday, Lora! Thank you for the friendship, the late-night conversations, and all the little memories. I hope you will always have the courage to be yourself, express your feelings, and follow your own path.", "Martin"], "d": [["dragon", 0.57], ["dragon", 0.34], ["dragon", 0.76], ["dragon", 0.48]], "o": [["crystal", 0.036067, 0.6411, 0.205905], ["crystal", 0.045567, 0.31477, -0.097412], ["crystal", -0.077189, 0.468559, 0.13182], ["crystal", 0.166078, 0.590479, -0.089378], ["crystal", -0.205787, 0.770703, 0.126554], ["crystal", 0.059835, 0.164346, -0.020709], ["bow", -0.113752, 0.638558, 0.17538], ["bow", -0.044453, 0.42042, 0.131282], ["bow", 0.147907, 0.618144, -0.129723], ["bow", -0.229186, 0.89219, 0.156112], ["gift", -0.065988, 0.735043, 0.229127], ["gift", 0.139475, 0.482996, 0.072083], ["gift", -0.047059, 0.177076, -0.047776], ["starlet", -0.061, 0.28, 0.063], ["starlet", 0.094, 0.53, 0.136], ["starlet", -0.145, 0.74, 0.189], ["starlet", 0.069, 0.89, 0.256]], "gifts": [{"emoji": "✦", "title": "May 31, 2025", "text": "One day before my birthday, a girl from Libya followed me on Instagram. I had no idea we would end up talking all night.", "img": "", "from": "Martin"}, {"emoji": "♫", "title": "Your voice and your stories", "text": "Your funny Chinese songs, cosplay pictures and everyday stories always made me smile. Thank you for trusting me with so much of your life.", "img": "", "from": "Martin"}, {"emoji": "☁", "title": "Side by side", "text": "When I was bored, you downloaded Sky just to play with me. For a little while, even across all those miles, we stood in the same place.", "img": "", "from": "Martin"}, {"emoji": "🎁", "title": "Happy 18th birthday", "text": "Lora, I hope this year brings you courage, freedom and happiness. Keep becoming who you want to be. I hope we meet at the top one day.", "img": "", "from": "Martin"}]}</script>
+<script type="application/json" id="tree-data">{"v": 6, "g": "constellation", "p": "", "t": "rose", "a": 0.36, "n": ["Lora", "Happy 18th birthday, Lora! Thank you for the friendship, the late-night conversations, and all the little memories. I hope you will always have the courage to be yourself, express your feelings, and follow your own path.", "Martin"], "d": [["dragon", 0.57], ["dragon", 0.34], ["dragon", 0.76], ["dragon", 0.48]], "o": [["crystal", 0.036067, 0.6411, 0.205905], ["crystal", 0.045567, 0.31477, -0.097412], ["crystal", -0.077189, 0.468559, 0.13182], ["crystal", 0.166078, 0.590479, -0.089378], ["crystal", -0.205787, 0.770703, 0.126554], ["crystal", 0.059835, 0.164346, -0.020709], ["bow", -0.113752, 0.638558, 0.17538], ["bow", -0.044453, 0.42042, 0.131282], ["bow", 0.147907, 0.618144, -0.129723], ["bow", -0.229186, 0.89219, 0.156112], ["gift", -0.065988, 0.735043, 0.229127], ["gift", 0.139475, 0.482996, 0.072083], ["gift", -0.047059, 0.177076, -0.047776], ["starlet", -0.061, 0.28, 0.063], ["starlet", 0.094, 0.53, 0.136], ["starlet", -0.145, 0.74, 0.189], ["starlet", 0.069, 0.89, 0.256]], "gifts": [{"emoji": "✦", "title": "The Day We Met", "track": "spark", "text": "May 31, 2025. The day before my birthday, a girl from Libya followed me on Instagram.\n\nIf you’d told me then that I’d be sitting here making a whole Christmas tree for her eighteenth birthday, I probably would’ve asked, “Wait, how do I even make a Christmas tree?”\n\nI don’t remember the exact moment you stopped being a stranger. Somewhere along the way, you became someone I wanted to tell about my day.\n\nI’m really glad you tapped Follow, Lora.", "img": "", "from": "Martin"}, {"emoji": "☾", "title": "The Nights We Talked", "track": "midnight", "text": "How did we manage to talk for an entire night and still have things to say?\n\nI got to know you a little at a time. You’d tell me about your friends, your family, and the things you were excited about. I’d be watching anime, and suddenly you’d send me a photo of your cosplay. And your Chinese songs still make me smile.\n\nOnce, when I was bored, you downloaded Sky just to play with me. For a while, we were looking at the same view. That’s one of my favorite memories with you.\n\nThanks for listening to my stories, too.", "img": "", "from": "Martin"}, {"emoji": "✧", "title": "Eighteen, Today", "track": "candles", "text": "Happy 18th birthday, Lora!\n\nI wish I could hear you sing “Happy Birthday” in Chinese today. Actually, it’s your birthday, so I guess it’s my turn to sing. You can judge my singing for once.\n\nYou’ve got a lot of courage, and I hope you know how much I admire that about you. You’re also allowed to have days when you have no idea what you’re doing. Turning eighteen doesn’t mean you have to figure everything out by tonight.\n\nFor today, I hope you get the biggest slice of cake and laugh so hard you have to start the song over.", "img": "", "from": "Martin"}, {"emoji": "☼", "title": "Until We Meet at the Summit", "track": "dawn", "text": "Sometimes I picture us as two tiny ants on a huge stretch of earth. Each of us can only see a little way ahead, and somehow we still manage to keep in touch.\n\nWherever you go next, I hope you get to choose your own direction. I hope you say what you mean, change your mind when you want to, and find people who listen carefully when you speak.\n\nSomeday, I’d like to hear about the life you’ve built and tell you about mine. I have a feeling that’ll take us another whole night.\n\nSee you at the summit, Lora.", "img": "", "from": "Martin"}]}</script>
 <script type="application/json" id="tree-example">{"v":6,"g":"constellation","p":"","t":"rose","a":0.36,"n":["","May the dragonfruit red you love glow for you on every winter night. Merry Christmas.",""],"d":[["dragon",0.57],["dragon",0.34],["dragon",0.76],["dragon",0.48]],"o":[["crystal",0.036067,0.6411,0.205905],["crystal",0.045567,0.31477,-0.097412],["crystal",-0.077189,0.468559,0.13182],["crystal",0.166078,0.590479,-0.089378],["crystal",-0.205787,0.770703,0.126554],["crystal",0.059835,0.164346,-0.020709],["bow",-0.113752,0.638558,0.17538],["bow",-0.044453,0.42042,0.131282],["bow",0.147907,0.618144,-0.129723],["bow",-0.229186,0.89219,0.156112],["gift",-0.065988,0.735043,0.229127],["gift",0.139475,0.482996,0.072083],["gift",-0.047059,0.177076,-0.047776],["starlet",-0.061,0.28,0.063],["starlet",0.094,0.53,0.136],["starlet",-0.145,0.74,0.189],["starlet",0.069,0.89,0.256]]}</script>
 <script>
 'use strict';
@@ -5251,6 +5350,7 @@ window.GalaxyExperience = GalaxyExperience;
   const galaxy = new GalaxyExperience(stage);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)'),
     music = new WinterMusic();
+  window.treeMusic=music;
   const start = performance.now();
   let at = -0.2,
     last = 0,
@@ -5513,14 +5613,112 @@ window.GalaxyExperience = GalaxyExperience;
   requestAnimationFrame(frame);
 })();
 </script>
-<dialog id="gift-reader"><small id="rg-index"></small><h2 id="rg-title"></h2><img id="rg-img" alt="Gift photo" hidden><p id="rg-text"></p><p id="rg-from"></p><button id="rg-close">Keep it</button></dialog><script>
+<script>(()=>{
+const $=id=>document.getElementById(id);
+const colors=['#ffb3c5','#abd5ff','#a4e8cd','#ffce89'];
+const scores=[
+ ['spark','First Light',.41,[[53,60,64,69],[48,55,62,67],[50,57,65,69],[46,53,60,65]],[76,79, null,72,69,null,74,72, 67,null,69,76,74,null,72,null]],
+ ['midnight','After Midnight',.56,[[45,52,59,60],[41,48,55,57],[48,55,59,64],[43,50,57,62]],[64,null,71,67,null,64,62,null,60,67,null,62,64,null,59,null]],
+ ['candles','Candle Wishes',.32,[[55,62,67,71],[50,57,66,69],[52,59,67,71],[48,55,64,67]],[71,76,74,null,79,78,74,71,69,null,74,78,76,74,null,69]],
+ ['dawn','Beyond the Ridge',.48,[[50,57,64,66],[45,52,59,61],[47,54,62,66],[43,50,59,62]],[62,null,66,69,71,null,76,74,null,69,73,76,78,null,81,null]]
+];
+const root=document.createElement('div');
+root.innerHTML=`<dialog id="memory" aria-labelledby="memory-title">
+<div class="m-nav"><span id="m-number"></span><button id="m-play" type="button"></button><button type="button" id="m-close" aria-label="Close gift">×</button></div>
+<div class="m-scroll"><div class="m-layout">
+<button id="m-photo" type="button" hidden aria-label="Enlarge photo"><img id="m-image" alt="A photo from this memory"><span>View full photo</span></button>
+<div class="m-letter"><h2 id="memory-title"></h2><div id="m-message"></div><p id="m-sign"></p></div></div></div>
+<div class="m-base"><button id="m-edit" type="button">Edit gift</button><button type="button" id="m-done">Keep it</button></div>
+</dialog><dialog id="m-zoom" aria-label="Full photo"><button aria-label="Close photo" type="button">×</button><img alt="Full gift photo"></dialog>`;
+document.body.append(root);
+const modal=$('memory'), zoom=$('m-zoom'), play=$('m-play');
+let index=0, player, track, timer, bus, file, generation=0, playing=false, muted=false, active, previewButton;
+function label(){
+ play.textContent=track==='none'?'Silent':(playing?'Pause · ':'Play · ')+(track==='file'?'Your recording':(scores.find(x=>x[0]===track)||scores[index])[1]);
+ play.disabled=track==='none';play.setAttribute('aria-pressed',String(playing));
+ if(previewButton)previewButton.textContent=playing?'Stop':'Listen';
+}
+function baseVolume(level){
+ const bg=window.treeMusic;
+ if(bg?.on&&bg.speaker) bg.speaker.gain.setTargetAtTime(level,bg.ctx.currentTime,.08);
+}
+function stop(){
+ generation++; clearInterval(timer);playing=false;
+ if(bus){const old=bus;old.gain.setTargetAtTime(.0001,old.context.currentTime,.05);setTimeout(()=>old.disconnect(),350);bus=null}
+ if(file){file.pause();file.removeAttribute('src');file=null}
+ baseVolume(.5);label();previewButton=null;
+}
+function prime(){
+ player??=new WinterMusic();
+ return player.context();
+}
+async function start(g,i,btn){
+ stop();index=i;track=g.track||scores[i][0];active=g;previewButton=btn;
+ if(track==='none'){baseVolume(.0001);label();return}
+ const turn=generation;
+ try{
+  baseVolume(.0001);
+  if(track==='file'){
+    if(!/^data:audio\/[\w.+-]+;base64,/.test(g.audio||''))throw Error();
+    file=new Audio(g.audio);file.loop=true;file.volume=.5;await file.play();
+  }else{
+    const ctx=await prime();if(turn!==generation)return;
+    const [,name,step,harmony,tune]=scores.find(x=>x[0]===track)||scores[i];
+    bus=ctx.createGain();bus.gain.value=.0001;bus.gain.linearRampToValueAtTime(.46,ctx.currentTime+.4);bus.connect(ctx.destination);
+    let when=ctx.currentTime+.03,n=0;
+    const schedule=()=>{
+      if(turn!==generation)return;
+      if(when<ctx.currentTime-.2)when=ctx.currentTime+.03;
+      while(when<ctx.currentTime+.45){
+        const chord=harmony[Math.floor(n/8)%4],beat=n%8,mel=tune[n%16];
+        if(beat===0||beat===4)player.note(bus,chord[beat===0?0:1],when,step*8,.083);
+        if(n%2===0||track==='candles')player.note(bus,chord[[1,2,3,2,1,3,2,3][beat]],when+.025,step*4,.036,track==='spark');
+        if(mel)player.note(bus,mel+(n%32>=16?(track==='dawn'?7:0):0),when+.05,step*(track==='midnight'?6:4),.074,track==='spark'||track==='candles');
+        if(beat===7&&n%16===15)player.note(bus,chord[3]+12,when+.12,step*6,.033,true);
+        n++;when+=step;
+      }
+    };schedule();timer=setInterval(schedule,150);
+  }
+  if(turn!==generation)return;playing=true;label();
+ }catch{if(turn!==generation)return;stop();(btn||play).textContent=btn?'Retry':'Tap to play';}
+}
+function open(g,i){
+ if(!g||modal.open)return;
+ stop();index=i;active=g;track=g.track||scores[i][0];
+ modal.style.setProperty('--tint',colors[i]);
+ $('m-number').textContent='Gift '+(i+1)+' of 4';
+ $('memory-title').textContent=g.title||'For you';$('m-message').textContent=g.text||'';
+ $('m-sign').textContent=g.from?'— '+g.from:'';
+ const image=/^data:image\/(jpeg|png|webp|gif);base64,/.test(g.img||'');
+ modal.classList.toggle('with-photo',image);
+ $('m-photo').hidden=!image;
+ if(image)$('m-image').src=g.img;else $('m-image').removeAttribute('src');
+ $('m-edit').hidden=!window.GiftSite?.editLetter;
+ modal.showModal();modal.querySelector('.m-scroll').scrollTop=0;
+ if(!muted)start(g,i);else {label();baseVolume(.0001)}
+}
+play.onclick=()=>{if(playing){muted=true;stop();baseVolume(.0001)}else{muted=false;start(active,index)}};
+$('m-close').onclick=$('m-done').onclick=()=>modal.close();
+$('m-edit').onclick=()=>{modal.close();window.GiftSite.editLetter(index)};
+$('m-photo').onclick=()=>{zoom.querySelector('img').src=$('m-image').src;zoom.showModal()};
+zoom.onclick=()=>zoom.close();
+modal.onclick=e=>{if(e.target===modal&&e.target.getBoundingClientRect){let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}};
+modal.onclose=()=>{if(!modal.open)stop()};
+window.addEventListener('pagehide',stop);
+document.querySelectorAll('#sound,#audio').forEach(b=>b.addEventListener('click',()=>{muted=b.getAttribute('aria-pressed')==='true'},true));
+window.Letters={scores,colors,open,stop,prime:()=>{if(!muted)prime().catch(()=>{})},listen:(g,i,b)=>{if(playing&&previewButton===b)stop();else start(g,i,b)}};
+})();
+</script><script>
 (()=>{
 const raw=JSON.parse(document.getElementById('tree-data').textContent)||{};
-const defaults=[{"emoji": "✦", "title": "May 31, 2025", "text": "One day before my birthday, a girl from Libya followed me on Instagram. I had no idea we would end up talking all night.", "img": "", "from": "Martin"}, {"emoji": "♫", "title": "Your voice and your stories", "text": "Your funny Chinese songs, cosplay pictures and everyday stories always made me smile. Thank you for trusting me with so much of your life.", "img": "", "from": "Martin"}, {"emoji": "☁", "title": "Side by side", "text": "When I was bored, you downloaded Sky just to play with me. For a little while, even across all those miles, we stood in the same place.", "img": "", "from": "Martin"}, {"emoji": "🎁", "title": "Happy 18th birthday", "text": "Lora, I hope this year brings you courage, freedom and happiness. Keep becoming who you want to be. I hope we meet at the top one day.", "img": "", "from": "Martin"}];
+const defaults=[
+{"emoji":"✦","title":"The Day We Met","track":"spark","text":"May 31, 2025. The day before my birthday, a girl from Libya followed me on Instagram.\n\nIf you’d told me then that I’d be sitting here making a whole Christmas tree for her eighteenth birthday, I probably would’ve asked, “Wait, how do I even make a Christmas tree?”\n\nI don’t remember the exact moment you stopped being a stranger. Somewhere along the way, you became someone I wanted to tell about my day.\n\nI’m really glad you tapped Follow, Lora.","img":"","from":"Martin"},
+{"emoji":"☾","title":"The Nights We Talked","track":"midnight","text":"How did we manage to talk for an entire night and still have things to say?\n\nI got to know you a little at a time. You’d tell me about your friends, your family, and the things you were excited about. I’d be watching anime, and suddenly you’d send me a photo of your cosplay. And your Chinese songs still make me smile.\n\nOnce, when I was bored, you downloaded Sky just to play with me. For a while, we were looking at the same view. That’s one of my favorite memories with you.\n\nThanks for listening to my stories, too.","img":"","from":"Martin"},
+{"emoji":"✧","title":"Eighteen, Today","track":"candles","text":"Happy 18th birthday, Lora!\n\nI wish I could hear you sing “Happy Birthday” in Chinese today. Actually, it’s your birthday, so I guess it’s my turn to sing. You can judge my singing for once.\n\nYou’ve got a lot of courage, and I hope you know how much I admire that about you. You’re also allowed to have days when you have no idea what you’re doing. Turning eighteen doesn’t mean you have to figure everything out by tonight.\n\nFor today, I hope you get the biggest slice of cake and laugh so hard you have to start the song over.","img":"","from":"Martin"},
+{"emoji":"☼","title":"Until We Meet at the Summit","track":"dawn","text":"Sometimes I picture us as two tiny ants on a huge stretch of earth. Each of us can only see a little way ahead, and somehow we still manage to keep in touch.\n\nWherever you go next, I hope you get to choose your own direction. I hope you say what you mean, change your mind when you want to, and find people who listen carefully when you speak.\n\nSomeday, I’d like to hear about the life you’ve built and tell you about mine. I have a feeling that’ll take us another whole night.\n\nSee you at the summit, Lora.","img":"","from":"Martin"}
+];
 const gifts=Array.isArray(raw.gifts)&&raw.gifts.length===4?raw.gifts:defaults;
-const get=id=>document.getElementById(id);
-window.GiftSite={config:{gifts},openGiftCard(i){const g=gifts[i];get('rg-index').textContent='Gift '+(i+1);get('rg-title').textContent=g.title;get('rg-text').textContent=g.text;get('rg-from').textContent=g.from?'— '+g.from:'';const img=get('rg-img');img.hidden=!/^data:image\/(jpeg|png|webp);base64,/.test(g.img||'');if(!img.hidden)img.src=g.img;else img.removeAttribute('src');get('gift-reader').showModal()}};
-get('rg-close').onclick=()=>get('gift-reader').close()
+window.GiftSite={config:{gifts},openGiftCard(i){Letters.open(gifts[i],i)}};
 })();
 </script><script>
 /* ===== 地上四份粒子礼物 ===== */
@@ -5855,6 +6053,7 @@ get('rg-close').onclick=()=>get('gift-reader').close()
 
   function openGift(g) {
     if (!g || g.state === 'open') return;
+    window.Letters?.prime();
     g.state = 'open';
     g.openT = 0;
     const isMobile = W < 640;
