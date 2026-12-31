@@ -301,7 +301,7 @@ body{font-family:'Songti SC','STSong','Noto Serif CJK SC','PingFang SC',serif}bu
 #memory [hidden],#gs-studio [hidden]{display:none!important}
 .m-nav,.m-base{display:flex;align-items:center;gap:12px;flex-shrink:0;padding:14px clamp(18px,3vw,32px);border-bottom:1px solid #c5dafa21}
 #m-number{font:500 12px/1.45 system-ui;letter-spacing:.15em;text-transform:uppercase;color:var(--tint)}
-#memory #m-play{margin-left:auto;font-size:14px;color:#e7e7eb}
+#memory #m-play{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:auto;font-size:14px;color:#e7e7eb}
 #memory #m-close,#m-zoom button{width:40px;font-size:25px;color:#eadfcf;border:1px solid #ffffff30;border-radius:50%}
 .m-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#8c897c77 transparent}
 .m-layout{padding:clamp(22px,3vw,40px);display:grid;gap:30px;align-items:start}
@@ -5693,33 +5693,58 @@ document.body.append(root);
 const modal=$('memory'), zoom=$('m-zoom'), play=$('m-play');
 let index=0, player, track, timer, bus, file, generation=0, playing=false, muted=false, active, previewButton;
 function label(){
- play.textContent=track==='none'?'Silent':(playing?'Pause · ':'Play · ')+(track==='file'?'Your recording':(scores.find(x=>x[0]===track)||scores[index])[1]);
+ play.textContent=track==='none'?'Silent':(playing?'Pause · ':'Play · ')+(track==='file'?(active?.audioName||'Your recording').replace(/\.(mp3|m4a|wav)$/i,''):(scores.find(x=>x[0]===track)||scores[index])[1]);
  play.disabled=track==='none';play.setAttribute('aria-pressed',String(playing));
  if(previewButton)previewButton.textContent=playing?'Stop':'Listen';
 }
+function ramp(ctx, gain, value, seconds){
+ const now=ctx.currentTime, level=gain.value;
+ gain.cancelScheduledValues(now);
+ gain.setValueAtTime(level,now);
+ gain.linearRampToValueAtTime(value,now+seconds);
+}
 function baseVolume(level){
  const bg=window.treeMusic;
- if(bg?.on&&bg.speaker) bg.speaker.gain.setTargetAtTime(level,bg.ctx.currentTime,.08);
+ if(bg?.on&&bg.speaker)ramp(bg.ctx,bg.speaker.gain,level,2);
 }
-function stop(){
+function stop(restore=true){
  generation++; clearInterval(timer);playing=false;
- if(bus){const old=bus;old.gain.setTargetAtTime(.0001,old.context.currentTime,.05);setTimeout(()=>old.disconnect(),350);bus=null}
- if(file){file.pause();file.removeAttribute('src');file=null}
- baseVolume(.5);label();previewButton=null;
+ const old=bus, audio=file;
+ bus=file=null;
+ const dispose=()=>{
+   if(audio){audio.pause();audio.removeAttribute('src');audio.load()}
+   old?.disconnect();
+ };
+ if(old){
+   const seconds=audio&&restore===true?1.2:.09;
+   ramp(old.context,old.gain,0,seconds);
+   setTimeout(dispose,seconds*1000+60);
+ }else dispose();
+ if(restore)baseVolume(.5);
+ label();previewButton=null;
 }
 function prime(){
  player??=new WinterMusic();
  return player.context();
 }
 async function start(g,i,btn){
- stop();index=i;track=g.track||scores[i][0];active=g;previewButton=btn;
+ stop(false);index=i;track=g.track||scores[i][0];active=g;previewButton=btn;
  if(track==='none'){baseVolume(.0001);label();return}
  const turn=generation;
  try{
   baseVolume(.0001);
   if(track==='file'){
     if(!/^data:audio\/[\w.+-]+;base64,/.test(g.audio||''))throw Error();
-    file=new Audio(g.audio);file.loop=true;file.volume=.5;await file.play();
+    const ready=prime(),ctx=player.ctx;
+    if(!ctx){await ready;throw Error('Audio unavailable')}
+    const audio=file=new Audio();
+    audio.loop=true;audio.preload='auto';audio.src=g.audio;
+    const output=bus=ctx.createGain();output.gain.value=0;
+    ctx.createMediaElementSource(audio).connect(output);
+    output.connect(ctx.destination);
+    await Promise.all([ready,audio.play()]);
+    if(turn!==generation)return;
+    ramp(ctx,output.gain,.30,3);
   }else{
     const ctx=await prime();if(turn!==generation)return;
     const [,name,step,harmony,tune]=scores.find(x=>x[0]===track)||scores[i];
@@ -5743,7 +5768,7 @@ async function start(g,i,btn){
 }
 function open(g,i){
  if(!g||modal.open)return;
- stop();index=i;active=g;track=g.track||scores[i][0];
+ stop(false);index=i;active=g;track=g.track||scores[i][0];
  modal.style.setProperty('--tint',colors[i]);
  $('m-number').textContent='Gift '+(i+1)+' of 4';
  $('memory-title').textContent=g.title||'For you';const message=$('m-message'), body=String(g.text||'');
@@ -5766,14 +5791,14 @@ function open(g,i){
  modal.showModal();modal.querySelector('.m-scroll').scrollTop=0;
  if(!muted)start(g,i);else {label();baseVolume(.0001)}
 }
-play.onclick=()=>{if(playing){muted=true;stop();baseVolume(.0001)}else{muted=false;start(active,index)}};
+play.onclick=()=>{if(playing){muted=true;stop(false);baseVolume(.0001)}else{muted=false;start(active,index)}};
 $('m-close').onclick=$('m-done').onclick=()=>modal.close();
 $('m-edit').onclick=()=>{modal.close();window.GiftSite.editLetter(index)};
 $('m-photo').onclick=()=>{zoom.querySelector('img').src=$('m-image').src;zoom.showModal()};
 zoom.onclick=()=>zoom.close();
 modal.onclick=e=>{if(e.target===modal&&e.target.getBoundingClientRect){let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}};
 modal.onclose=()=>{if(!modal.open)stop()};
-window.addEventListener('pagehide',stop);
+window.addEventListener('pagehide',()=>stop());
 document.querySelectorAll('#sound,#audio').forEach(b=>b.addEventListener('click',()=>{muted=b.getAttribute('aria-pressed')==='true'},true));
 window.Letters={scores,colors,open,stop,prime:()=>{if(!muted)prime().catch(()=>{})},listen:(g,i,b)=>{if(playing&&previewButton===b)stop();else start(g,i,b)}};
 })();
